@@ -3,8 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>Евгений К. — инженер-программист АСУ ТП</title>
 <meta name="description" content="Автоматизация производств: ПЛК, SCADA/HMI, интеграция и пусконаладка. 15+ лет, 100+ проектов в пищевой, горнодобывающей и энергетической отраслях.">
+<link rel="icon" href="./favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
 :root{
   /* OKLCH three-tier tokens: primitive -> semantic -> component; adjust to the locked aesthetic direction */
@@ -15,11 +21,21 @@
   --text: oklch(0.24 0.01 260);
   --text-2: oklch(0.46 0.01 260);
   --accent: var(--p-accent);
+  --header-bg: oklch(0.98 0.004 95 / 0.85);
   --radius: 10px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --surface: oklch(0.15 0.01 260);
+    --surface-2: oklch(0.2 0.01 260);
+    --text: oklch(0.93 0.01 260);
+    --text-2: oklch(0.72 0.01 260);
+    --header-bg: oklch(0.15 0.01 260 / 0.85);
+  }
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font:16px/1.65 ui-sans-serif,system-ui;color:var(--text);background:var(--surface);-webkit-font-smoothing:antialiased}
+body{font:16px/1.65 "Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--surface);-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:var(--accent);text-decoration:none}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -29,11 +45,12 @@ h1,h2,h3{line-height:1.2;text-wrap:balance}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 .wrap{max-width:68rem}
-header.wrap{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px;background:var(--surface);border-bottom:1px solid var(--surface-2)}
+header.wrap{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px;background:var(--header-bg);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--surface-2)}
 .brand{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none}
 .mono{display:grid;place-items:center;width:40px;height:40px;border-radius:var(--radius);background:var(--accent);color:#fff;font-weight:700;font-size:.8rem;letter-spacing:.5px}
+.avatar{width:48px;height:48px;border-radius:50%;object-fit:cover}
 .brand-text{display:flex;flex-direction:column;line-height:1.15}
-.brand-text strong{font-size:1rem}
+.brand-name{font-size:1rem;margin:0}
 .brand-text small{color:var(--text-2);font-size:.78rem}
 .nav{display:flex;gap:18px;flex-wrap:wrap;font-size:.9rem}
 .nav a{color:var(--text-2)}
@@ -53,6 +70,9 @@ header.wrap{position:sticky;top:0;z-index:10;display:flex;align-items:center;jus
 .card p{color:var(--text-2);font-size:.92rem;margin:0}
 .facts{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:16px 0 0;padding:0}
 .facts li{background:var(--surface-2);border-radius:999px;padding:6px 14px;font-size:.85rem;color:var(--text-2)}
+.about{display:flex;gap:24px;align-items:flex-start}
+.about-photo{width:180px;height:180px;border-radius:16px;object-fit:cover;flex:0 0 auto}
+.about-body{flex:1;min-width:0}
 .case{border-left:4px solid oklch(0.62 0.19 var(--hue,255))}
 .case-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
 .tag{font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
@@ -70,20 +90,108 @@ header.wrap{position:sticky;top:0;z-index:10;display:flex;align-items:center;jus
 .socials a{font-weight:600}
 footer.wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:24px;padding-bottom:40px}
 footer p{margin:0}
+.noscript{margin:0;padding:10px 20px;background:#fff3cd;color:#664d03;text-align:center;font-size:.9rem}
 @media (max-width:640px){
   header.wrap{flex-direction:column;align-items:flex-start}
   .nav{gap:12px}
   .hero{padding-top:40px}
+  .about{flex-direction:column}
+  .about-photo{width:120px;height:120px}
 }
 </style>
 </head>
 <body>
 <header class="wrap" id="top">
-  <h1>Евгений К.</h1>
+  <div class="brand">
+    <img class="avatar" src="./src/foto.png" alt="Евгений К." width="48" height="48">
+    <span class="brand-text">
+      <h1 class="brand-name">Евгений К.</h1>
+      <small>Инженер-программист АСУ ТП</small>
+    </span>
+  </div>
+  <nav class="nav">
+    <a href="#about">Обо мне</a>
+    <a href="#services">Услуги</a>
+    <a href="#cases">Кейсы</a>
+    <a href="#process">Процесс</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
 </header>
+<noscript><p class="noscript">JavaScript отключён — показана статическая версия страницы. Все контакты доступны ниже.</p></noscript>
 <main class="wrap">
-  <!-- Content area: whole before detail — never polish one corner on an empty page -->
+  <!-- Статический скелет для SEO и работы без JS. При изменении content.js обновите этот блок. -->
+  <section class="hero">
+    <p class="kicker">АСУ ТП · Москва · 2026</p>
+    <h2 class="hero-title">Автоматизирую производства — от ПЛК до отчётности</h2>
+    <p class="lead">15+ лет в промышленной автоматизации: Siemens S7/PCS7, SCADA/HMI, интеграция и пусконаладка. Пищевые производства, горнодобыча, энергетика. Более 100 запущенных проектов.</p>
+    <a class="btn" href="#contacts">Обсудить проект</a>
+  </section>
+
+  <section id="about" class="section">
+    <h2 class="section-title">Обо мне</h2>
+    <div class="about">
+      <img class="about-photo" src="./src/foto.png" alt="Евгений К." width="180" height="180">
+      <div class="about-body">
+        <p>15+ лет разрабатываю и запускаю системы промышленной автоматизации на Siemens: S7-1200/1500/300/400, PCS7, WinCC, TIA Portal. Веду полный цикл — от проектирования и программ ПЛК/HMI до пусконаладки и эксплуатационной документации.</p>
+        <p>Более 12 лет — пищевые производства (20+ цехов, 100+ проектов), 5 лет — горнодобыча и энергетика. Интегрирую разнородное оборудование, разбираю чужие проекты и веду команду до 5 инженеров.</p>
+        <ul class="facts">
+          <li>15+ лет в АСУ ТП</li>
+          <li>100+ проектов</li>
+          <li>Siemens S7 / PCS7 / SCADA</li>
+          <li>Пищевка · горнодобыча · энергетика</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="section">
+    <h2 class="section-title">Услуги</h2>
+    <div class="grid">
+      <article class="card"><h3>Аудит и ТЗ</h3><p>Экспресс-аудит линии или участка: карта потерь, быстрые победы, спецификация и смета на автоматизацию.</p></article>
+      <article class="card"><h3>ПЛК и HMI/SCADA</h3><p>Разработка и доработка программ на IEC 61131-3 (LAD/SCL/STL), визуализация WinCC, Alpha.Platform, Weintek.</p></article>
+      <article class="card"><h3>Интеграция и данные</h3><p>OPC UA/Modbus, обмен с разнородными контроллерами и MES, сбор данных, Python/SQL, дашборды.</p></article>
+      <article class="card"><h3>Отчётность и 1С</h3><p>Сменные рапорты, выгрузки и обмены данными с 1С, связка производственного учёта с ИТ-контуром.</p></article>
+      <article class="card"><h3>Модернизация и сопровождение</h3><p>Ретрофит без остановки производства, разбор чужих проектов, абонентская поддержка и документация.</p></article>
+    </div>
+  </section>
+
+  <section id="cases" class="section">
+    <h2 class="section-title">Кейсы</h2>
+    <div class="grid cases">
+      <article class="card case" style="--hue:45"><div class="case-meta"><span class="tag">АСУ ТП · SCADA</span><span class="muted">2026</span></div><h3>ГОК: комплексная автоматизация</h3><p>Автоматизация горно-обогатительного комбината на отечественном стеке: 10 цехов, водосистемы, электрика, вентиляция.</p></article>
+      <article class="card case" style="--hue:210"><div class="case-meta"><span class="tag">PCS7 · Защиты</span><span class="muted">2025</span></div><h3>Паровая турбина: регулирование и защиты</h3><p>Система регулирования и противоаварийных защит паровой турбины.</p></article>
+      <article class="card case" style="--hue:150"><div class="case-meta"><span class="tag">Робототехника · ПЛК</span><span class="muted">2021</span></div><h3>Робот-паллетизация мешков</h3><p>Укладка мешков роботом KUKA с автоматическим контролем укладки и периметра.</p></article>
+      <article class="card case" style="--hue:300"><div class="case-meta"><span class="tag">Робототехника · HMI</span><span class="muted">2020</span></div><h3>Фасовка йогуртов: роботы FANUC</h3><p>Управление 20+ транспортными элементами и 4 роботами в линии фасовки.</p></article>
+      <article class="card case" style="--hue:20"><div class="case-meta"><span class="tag">Пищевая · SCADA</span><span class="muted">2019</span></div><h3>Элеватор зерновых</h3><p>Приём (авто и ЖД), сушка, хранение и переработка зерна.</p></article>
+      <article class="card case" style="--hue:100"><div class="case-meta"><span class="tag">Модернизация</span><span class="muted">2018</span></div><h3>Соевый комбинат: 4 → 8 т/сутки</h3><p>Почти двукратный рост мощности подготовительного отделения без остановки производства.</p></article>
+    </div>
+  </section>
+
+  <section id="process" class="section">
+    <h2 class="section-title">Как я работаю</h2>
+    <ol class="steps">
+      <li><h3>Аудит и ТЗ</h3><p>Разбираюсь в процессе и ограничениях, фиксирую задачу и результат в спецификации.</p></li>
+      <li><h3>Проектирование</h3><p>Архитектура, выбор контроллеров и сети, схема обмена данными, объём работ.</p></li>
+      <li><h3>Разработка</h3><p>Программы ПЛК, HMI/SCADA, интеграция оборудования. Показываю прогресс по этапам.</p></li>
+      <li><h3>ПНР и запуск</h3><p>Пусконаладка на объекте, проверка защит и режимов, обучение персонала.</p></li>
+      <li><h3>Документация и поддержка</h3><p>Эксплуатационная документация, сопровождение и развитие системы.</p></li>
+    </ol>
+  </section>
+
+  <section id="contacts" class="section">
+    <h2 class="section-title">Контакты</h2>
+    <p class="lead">Расскажите о задаче — предложу объём, срок и фиксированную цену.</p>
+    <p><a class="btn" href="mailto:me@ekkakea.ru">me@ekkakea.ru</a></p>
+    <ul class="socials">
+      <li><a href="https://t.me/EkkaKea" rel="noopener noreferrer" target="_blank">Telegram</a></li>
+      <li><a href="https://github.com/EkkaKEA" rel="noopener noreferrer" target="_blank">GitHub</a></li>
+    </ul>
+  </section>
 </main>
+<footer class="wrap">
+  <p class="muted">© 2026 Евгений К.</p>
+  <p class="muted">Сделано вручную, без конструкторов.</p>
+</footer>
 <script src="./js/content.js"></script>
 <script src="./src/main.js"></script>
 </body>

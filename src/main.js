@@ -33,16 +33,24 @@ function render() {
     h("a", { class: "btn", href: SITE.hero.cta.href }, SITE.hero.cta.label)));
 
   const about = section("about", SITE.about.title);
-  SITE.about.text.forEach((p) => about.append(h("p", null, p)));
+  const aboutBody = h("div", { class: "about-body" });
+  SITE.about.text.forEach((p) => aboutBody.append(h("p", null, p)));
   if (SITE.about.facts?.length) {
-    about.append(h("ul", { class: "facts" },
+    aboutBody.append(h("ul", { class: "facts" },
       SITE.about.facts.map((f) => h("li", null, f))));
   }
   if (SITE.about.team?.length) {
-    about.append(h("div", { class: "team" },
+    aboutBody.append(h("div", { class: "team" },
       SITE.about.team.map((m) => h("div", { class: "card" },
         h("strong", null, m.name),
         h("p", { class: "muted" }, m.role)))));
+  }
+  if (SITE.brand.photo) {
+    about.append(h("div", { class: "about" },
+      h("img", { class: "about-photo", src: SITE.brand.photo, alt: SITE.brand.name, width: 180, height: 180 }),
+      aboutBody));
+  } else {
+    about.append(aboutBody);
   }
   main.append(about);
 
@@ -91,13 +99,16 @@ function render() {
     h("p", { class: "lead" }, SITE.contacts.lead),
     h("p", null, h("a", { class: "btn", href: `mailto:${SITE.contacts.email}` }, SITE.contacts.email)),
     h("ul", { class: "socials" }, SITE.contacts.socials.map((s) =>
-      h("li", null, h("a", { href: s.href, rel: "noopener", target: "_blank" }, s.label)))));
+      h("li", null, h("a", { href: s.href, rel: "noopener noreferrer", target: "_blank" }, s.label)))));
   main.append(contacts);
 
+  const avatar = SITE.brand.photo
+    ? h("img", { class: "avatar", src: SITE.brand.photo, alt: SITE.brand.name, width: 48, height: 48 })
+    : h("span", { class: "mono" }, SITE.brand.short);
   const brand = h("a", { class: "brand", href: "#top" },
-    h("span", { class: "mono" }, SITE.brand.short),
+    avatar,
     h("span", { class: "brand-text" },
-      h("strong", null, SITE.brand.name),
+      h("h1", { class: "brand-name" }, SITE.brand.name),
       h("small", null, SITE.brand.role)));
   const nav = h("nav", { class: "nav" },
     SITE.nav.map((link) => {
